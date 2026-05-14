@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 from lerobot.datasets.lerobot_dataset import LeRobotDataset
-from lerobot.datasets.utils import DEFAULT_FEATURES
+from lerobot.utils.constants import DEFAULT_FEATURES
 from tqdm import tqdm
 
 
