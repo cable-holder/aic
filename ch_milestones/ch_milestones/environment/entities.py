@@ -30,11 +30,13 @@ class EntitySpawner:
             raise RuntimeError(response.result.error_message)
         return response.entity_name
 
-    def delete_entity(self, name, timeout_sec):
+    def delete_entity(self, name, timeout_sec, missing_ok=False):
         request = DeleteEntity.Request()
         request.entity = name
         response = call(self.node, self.delete, request, timeout_sec, "delete entity")
         if response.result.result != Result.RESULT_OK:
+            if missing_ok and response.result.result == Result.RESULT_NOT_FOUND:
+                return
             raise RuntimeError(response.result.error_message)
 
 

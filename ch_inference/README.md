@@ -103,3 +103,23 @@ To use the policy directly from `aic_model`, set:
 policy:=ch_inference.policies.VLAPolicy
 vla_policy_path:=/home/yl/aic_results/train/<run>/checkpoints/<step>/pretrained_model
 ```
+
+To route each incoming task to the matching policy, use
+`ch_inference.policies.RoutedVLAPolicy` and pass a YAML route file. Every route
+you want accepted must be listed explicitly:
+
+```yaml
+m4_p1: /home/yl/aic_results/train/act_m4p1/checkpoints/420000/pretrained_model
+m0_p0: yl/act_m0p0
+```
+
+```bash
+pixi run ros2 launch ch_inference ch_inference.launch.py \
+  policy:=ch_inference.policies.RoutedVLAPolicy \
+  routed_policy_paths_file:=/home/yl/aic_results/policy_routes.yaml \
+  vla_device:=cuda
+```
+
+Route keys can be full simulator names like `nic_card_mount_4/sfp_port_1`, typed
+names like `sfp/nic_card_mount_4/sfp_port_1`, or aliases like `m4_p1`,
+`m4p1`, `mount4_port1`, `mount4/port1`, `sc0`, and `sc1`.

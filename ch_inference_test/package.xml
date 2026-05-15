@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>ch_inference_test</name>
+  <version>0.0.1</version>
+  <description>Inference task runner for AIC policy evaluation without aic_engine.</description>
+  <maintainer email="yl@example.com">yl</maintainer>
+  <license>Apache-2.0</license>
+
+  <depend>aic_model</depend>
+  <depend>aic_task_interfaces</depend>
+  <depend>ch_milestones</depend>
+  <depend>launch</depend>
+  <depend>launch_ros</depend>
+  <depend>lifecycle_msgs</depend>
+  <depend>rclpy</depend>
+  <depend>std_srvs</depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

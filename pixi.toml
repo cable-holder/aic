@@ -28,6 +28,7 @@ ros-kilted-control-msgs = "*"                                                   
 ros-kilted-geometry-msgs = "*"                                                         # lerobot_robot_ros
 ros-kilted-lerobot-robot-aic = { path = "aic_utils/lerobot_robot_aic" }
 ros-kilted-ch-inference = { path = "ch_inference" }
+ros-kilted-ch-inference-test = { path = "ch_inference_test" }
 ros-kilted-ch-milestones = { path = "ch_milestones" }
 ros-kilted-controller-manager-msgs = "*"
 ros-kilted-moveit-msgs = "*"                                                           # lerobot_robot_ros

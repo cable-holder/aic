@@ -61,8 +61,15 @@ class EnvironmentResetter:
         return self.next_task_index()
 
     def delete_spawned(self, timeout):
-        for name in reversed(self.spawned):
-            self.entities.delete_entity(name, timeout)
+        names = list(reversed(self.spawned))
+        for name in (
+            self.node.get_parameter("cable_name").value,
+            self.node.get_parameter("task_board_name").value,
+        ):
+            if name not in names:
+                names.append(name)
+        for name in names:
+            self.entities.delete_entity(name, timeout, missing_ok=True)
         self.spawned.clear()
 
     def spawn_board(self, timeout, scene):

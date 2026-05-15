@@ -6,7 +6,9 @@ from launch_ros.parameter_descriptions import ParameterValue
 
 
 def argument(name, default):
-    return DeclareLaunchArgument(name, default_value=str(default).lower())
+    if isinstance(default, bool):
+        default = str(default).lower()
+    return DeclareLaunchArgument(name, default_value=str(default))
 
 
 def typed(name, value_type):
@@ -17,6 +19,7 @@ def generate_launch_description():
     return LaunchDescription(
         [
             argument("use_sim_time", "true"),
+            argument("policy", "ch_inference.policies.VLAPolicy"),
             argument("vla_policy_path", ""),
             argument("vla_device", "auto"),
             argument("vla_rate_hz", 20.0),
@@ -30,6 +33,8 @@ def generate_launch_description():
             argument("vla_image_height", 256),
             argument("vla_stop_on_insertion_event", "true"),
             argument("vla_insertion_event_topic", "/scoring/insertion_event"),
+            argument("routed_policy_paths_file", ""),
+            argument("routed_cache_policies", "false"),
             Node(
                 package="aic_model",
                 executable="aic_model",
@@ -38,12 +43,14 @@ def generate_launch_description():
                 parameters=[
                     {
                         "use_sim_time": typed("use_sim_time", bool),
-                        "policy": "ch_inference.policies.VLAPolicy",
+                        "policy": LaunchConfiguration("policy"),
                         "vla_policy_path": LaunchConfiguration("vla_policy_path"),
                         "vla_device": LaunchConfiguration("vla_device"),
                         "vla_rate_hz": typed("vla_rate_hz", float),
                         "vla_timeout_seconds": typed("vla_timeout_seconds", float),
-                        "vla_command_frame": LaunchConfiguration("vla_command_frame"),
+                        "vla_command_frame": LaunchConfiguration(
+                            "vla_command_frame"
+                        ),
                         "vla_robot_type": LaunchConfiguration("vla_robot_type"),
                         "vla_task_prompt": LaunchConfiguration("vla_task_prompt"),
                         "vla_configure_wait_seconds": typed(
@@ -59,6 +66,12 @@ def generate_launch_description():
                         ),
                         "vla_insertion_event_topic": LaunchConfiguration(
                             "vla_insertion_event_topic"
+                        ),
+                        "routed_policy_paths_file": LaunchConfiguration(
+                            "routed_policy_paths_file"
+                        ),
+                        "routed_cache_policies": typed(
+                            "routed_cache_policies", bool
                         ),
                     }
                 ],

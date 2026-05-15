@@ -1,0 +1,16 @@
+# Route keys are matched against the Task sent in the /insert_cable action.
+# Fill values with either local LeRobot checkpoint directories or Hub repo IDs.
+
+m0_p0: /home/yl/aic_results/train/act_m0p0/checkpoints/320000/pretrained_model
+m0_p1: /home/yl/aic_results/train/act_m0p0/checkpoints/320000/pretrained_model
+m1_p0: /home/yl/aic_results/train/act_m1p0/checkpoints/500000/pretrained_model
+m1_p1: /home/yl/aic_results/train/act_m1p1/checkpoints/500000/pretrained_model
+m2_p0: /home/yl/aic_results/train/act_m2p0/checkpoints/300000/pretrained_model
+m2_p1: /home/yl/aic_results/train/act_m2p1/checkpoints/280000/pretrained_model
+m3_p0: /home/yl/aic_results/train/act_m3p0/checkpoints/200000/pretrained_model
+m3_p1: /home/yl/aic_results/train/act_m3p1/checkpoints/200000/pretrained_model
+m4_p0: /home/yl/aic_results/train/act_m4p0/checkpoints/320000/pretrained_model
+m4_p1: /home/yl/aic_results/train/act_m4p1/checkpoints/320000/pretrained_model
+
+sc0: /home/yl/aic_results/train/act_sc_0/checkpoints/200000/pretrained_model
+sc1: /home/yl/aic_results/train/act_sc_1/checkpoints/200000/pretrained_model
